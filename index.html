@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Flashcard Quiz App</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    flex-direction: column;
+}
+
+.container {
+    background: white;
+    padding: 30px;
+    width: 400px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.card {
+    min-height: 80px;
+    margin-bottom: 20px;
+    font-size: 18px;
+}
+
+button {
+    padding: 8px 15px;
+    margin: 5px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.show { background: #4CAF50; color: white; }
+.nav { background: #2196F3; color: white; }
+.add { background: #FF9800; color: white; }
+.delete { background: #f44336; color: white; }
+
+input {
+    width: 90%;
+    padding: 6px;
+    margin: 5px 0;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="card" id="card">Click Next to Start</div>
+
+    <button class="show" onclick="toggleAnswer()">Show Answer</button><br>
+    <button class="nav" onclick="prevCard()">Previous</button>
+    <button class="nav" onclick="nextCard()">Next</button>
+    <button class="delete" onclick="deleteCard()">Delete</button>
+
+    <hr>
+
+    <h4>Add New Flashcard</h4>
+    <input type="text" id="newQuestion" placeholder="Enter Question">
+    <input type="text" id="newAnswer" placeholder="Enter Answer">
+    <button class="add" onclick="addCard()">Add Flashcard</button>
+</div>
+
+<script>
+let flashcards = [
+    {question: "What does HTML stand for?", answer: "HyperText Markup Language"},
+    {question: "What does CSS stand for?", answer: "Cascading Style Sheets"}
+];
+
+let currentIndex = -1;
+let showingAnswer = false;
+
+function displayCard() {
+    if (currentIndex >= 0 && currentIndex < flashcards.length) {
+        document.getElementById("card").innerText =
+            showingAnswer ? flashcards[currentIndex].answer : flashcards[currentIndex].question;
+    }
+}
+
+function nextCard() {
+    if (flashcards.length === 0) return;
+    currentIndex = (currentIndex + 1) % flashcards.length;
+    showingAnswer = false;
+    displayCard();
+}
+
+function prevCard() {
+    if (flashcards.length === 0) return;
+    currentIndex = (currentIndex - 1 + flashcards.length) % flashcards.length;
+    showingAnswer = false;
+    displayCard();
+}
+
+function toggleAnswer() {
+    if (currentIndex < 0) return;
+    showingAnswer = !showingAnswer;
+    displayCard();
+}
+
+function addCard() {
+    let q = document.getElementById("newQuestion").value;
+    let a = document.getElementById("newAnswer").value;
+
+    if (q === "" || a === "") return alert("Please fill both fields");
+
+    flashcards.push({question: q, answer: a});
+    document.getElementById("newQuestion").value = "";
+    document.getElementById("newAnswer").value = "";
+    alert("Flashcard Added!");
+}
+
+function deleteCard() {
+    if (currentIndex < 0) return;
+    flashcards.splice(currentIndex, 1);
+    currentIndex = 0;
+    showingAnswer = false;
+    displayCard();
+}
+</script>
+
+</body>
+</html>
